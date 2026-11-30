@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio de Johan Daniel Montealegre Romero - Aprendiz ADSO SENA">
+  <meta name="theme-color" content="#FF073A">
+  <title>Johan Daniel Montealegre Romero | Aprendiz ADSO SENA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --neon-red: #FF073A;
+      --neon-red-glow: #FF2D5A;
+      --neon-red-dim: #CC062E;
+      --neon-red-bg: #2A050C;
+      --white: #FFFFFF;
+      --gray-50: #0A0A0A;
+      --gray-100: #121212;
+      --gray-200: #1E1E1E;
+      --gray-300: #2A2A2A;
+      --gray-400: #3D3D3D;
+      --gray-500: #6B6B6B;
+      --gray-600: #9E9E9E;
+      --gray-700: #D4D4D4;
+      --gray-800: #E8E8E8;
+      --gray-900: #FFFFFF;
+      --shadow-sm: 0 1px 2px rgba(255, 7, 58, 0.15);
+      --shadow-md: 0 4px 16px rgba(255, 7, 58, 0.25);
+      --shadow-lg: 0 16px 48px rgba(255, 7, 58, 0.35);
+      --shadow-glow: 0 0 32px rgba(255, 7, 58, 0.4);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --radius-xl: 24px;
+      --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: #030303;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(255, 7, 58, 0.12) 0%, transparent 50%),
+        radial-gradient(circle at 20% 80%, rgba(255, 7, 58, 0.06) 0%, transparent 40%),
+        radial-gradient(circle at 80% 80%, rgba(255, 7, 58, 0.06) 0%, transparent 40%);
+      color: var(--gray-900);
+      line-height: 1.7;
+      min-height: 100vh;
+      padding: clamp(24px, 5vw, 48px) clamp(16px, 4vw, 32px);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .page-wrapper {
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: linear-gradient(180deg, var(--gray-100) 0%, var(--gray-50) 100%);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
+      border: 1px solid var(--gray-300);
+      overflow: hidden;
+      transition: box-shadow var(--transition), transform var(--transition), border-color var(--transition);
+      position: relative;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon-red), transparent);
+      opacity: 0.6;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-lg), 0 0 60px rgba(255, 7, 58, 0.5);
+      transform: translateY(-3px);
+      border-color: var(--neon-red);
+    }
+
+    .card-header {
+      background: linear-gradient(135deg, #0D0D0D 0%, #1A0A0C 50%, #0D0D0D 100%);
+      color: var(--white);
+      padding: clamp(28px, 5vw, 40px) clamp(24px, 4vw, 32px);
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--gray-300);
+    }
+
+    .card-header::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23FF073A' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .card-header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--neon-red), transparent);
+    }
+
+    .profile-content { position: relative; z-index: 1; }
+
+    .name {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      line-height: 1.2;
+      background: linear-gradient(135deg, var(--white) 0%, var(--neon-red-glow) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .role {
+      font-size: clamp(1rem, 2.5vw, 1.125rem);
+      font-weight: 400;
+      color: var(--gray-600);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      align-items: center;
+    }
+
+    .card-body { padding: clamp(24px, 4vw, 32px) clamp(24px, 4vw, 32px); }
+
+    .section { margin-bottom: clamp(24px, 4vw, 32px); }
+
+    .section:last-child { margin-bottom: 0; }
+
+    .section-title {
+      font-size: clamp(1rem, 2.2vw, 1.125rem);
+      font-weight: 600;
+      color: var(--neon-red);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-shadow: 0 0 16px rgba(255, 7, 58, 0.4);
+    }
+
+    .section-title::before {
+      content: '';
+      width: 4px;
+      height: 20px;
+      background: linear-gradient(180deg, var(--neon-red), var(--neon-red-glow));
+      border-radius: 2px;
+      flex-shrink: 0;
+      box-shadow: 0 0 8px var(--neon-red);
+    }
+
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      list-style: none;
+    }
+
+    .skill-chip {
+      background: var(--gray-200);
+      color: var(--gray-800);
+      padding: 0.5rem 1rem;
+      border-radius: 100px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 1px solid var(--gray-300);
+      transition: all var(--transition);
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .skill-chip::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--neon-red), var(--neon-red-glow));
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .skill-chip:hover {
+      color: var(--white);
+      border-color: var(--neon-red);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md), 0 0 20px rgba(255, 7, 58, 0.3);
+    }
+
+    .skill-chip:hover::before { opacity: 1; }
+
+    .skill-chip span { position: relative; z-index: 1; }
+
+    .learning-list {
+      list-style: none;
+      counter-reset: learning-counter;
+    }
+
+    .learning-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.875rem 1rem;
+      background: var(--gray-200);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--gray-300);
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .learning-item::before {
+      counter-increment: learning-counter;
+      content: counter(learning-counter);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--neon-red) 0%, var(--neon-red-glow) 100%);
+      color: var(--white);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 16px rgba(255, 7, 58, 0.5);
+      transition: all var(--transition);
+    }
+
+    .learning-item:hover {
+      background: var(--neon-red-bg);
+      border-color: var(--neon-red);
+      transform: translateX(6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .learning-item:hover::before {
+      transform: scale(1.15);
+      box-shadow: 0 0 24px rgba(255, 7, 58, 0.7);
+    }
+
+    .learning-name {
+      font-weight: 500;
+      color: var(--gray-700);
+      font-size: 0.9375rem;
+      transition: color var(--transition);
+    }
+
+    .learning-item:hover .learning-name { color: var(--neon-red-glow); }
+
+    .cta-section {
+      text-align: center;
+      padding-top: 1rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.875rem 2rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      font-family: inherit;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all var(--transition);
+      white-space: nowrap;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--neon-red) 0%, var(--neon-red-glow) 100%);
+      color: var(--white);
+      box-shadow: var(--shadow-md), 0 0 24px rgba(255, 7, 58, 0.4);
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--neon-red-dim) 0%, var(--neon-red) 100%);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg), 0 0 40px rgba(255, 7, 58, 0.6);
+    }
+
+    .btn-primary:hover::before { opacity: 1; }
+
+    .btn-primary:active { transform: translateY(-1px); }
+
+    .btn-primary:focus-visible {
+      outline: 3px solid var(--neon-red-glow);
+      outline-offset: 3px;
+    }
+
+    .btn-primary span { position: relative; z-index: 1; }
+
+    .btn-icon { width: 18px; height: 18px; flex-shrink: 0; }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      font-size: 0.8125rem;
+      color: var(--gray-500);
+      text-align: center;
+    }
+
+    .footer-link {
+      color: var(--neon-red);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color var(--transition), text-shadow var(--transition);
+      text-shadow: 0 0 8px rgba(255, 7, 58, 0.3);
+    }
+
+    .footer-link:hover { color: var(--neon-red-glow); text-decoration: underline; text-shadow: 0 0 16px rgba(255, 7, 58, 0.6); }
+
+    .heart { color: var(--neon-red); animation: pulse 1.5s ease-in-out infinite; text-shadow: 0 0 8px rgba(255, 7, 58, 0.5); }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.15); opacity: 0.8; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card { animation: fadeInUp 0.7s ease-out forwards; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      .heart { animation: none; }
+    }
+
+    @media (max-width: 480px) {
+      .learning-item { padding: 0.75rem; }
+      .skill-chip { padding: 0.4rem 0.875rem; font-size: 0.8125rem; }
+      .learning-item::before { width: 28px; height: 28px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-wrapper">
+    <article class="card">
+      <header class="card-header">
+        <div class="profile-content">
+          <h1 class="name">Johan Daniel Montealegre Romero</h1>
+          <p class="role">
+            <strong>Aprendiz de Análisis y Desarrollo de Software (ADSO)</strong>
+          </p>
+        </div>
+      </header>
+
+      <div class="card-body">
+        <p style="font-size: 1.0625rem; color: var(--gray-600); text-align: center; margin-bottom: 2rem; max-width: 60ch; margin-left: auto; margin-right: auto;">
+          Mi misión es <strong>aprender cosas nuevas</strong> y <strong>descubrir soluciones</strong> mediante código limpio, interfaces usables y pensamiento estructurado.
+        </p>
+
+        <section class="section" aria-labelledby="skills-title">
+          <h2 class="section-title" id="skills-title">Habilidades Técnicas</h2>
+          <ul class="skills-list" role="list">
+            <li class="skill-chip"><span>Visual Studio Code</span></li>
+            <li class="skill-chip"><span>Git & GitHub</span></li>
+            <li class="skill-chip"><span>Línea de Comandos (Terminal)</span></li>
+            <li class="skill-chip"><span>Docker</span></li>
+            <li class="skill-chip"><span>JavaScript</span></li>
+            <li class="skill-chip"><span>Python</span></li>
+            <li class="skill-chip"><span>HTML5 & CSS3</span></li>
+            <li class="skill-chip"><span>SQL / PostgreSQL</span></li>
+            <li class="skill-chip"><span>Figma</span></li>
+            <li class="skill-chip"><span>GitHub Actions (CI/CD)</span></li>
+            <li class="skill-chip"><span>Linux</span></li>
+          </ul>
+        </section>
+
+        <section class="section" aria-labelledby="learning-title">
+          <h2 class="section-title" id="learning-title">Próximos Lenguajes a Aprender</h2>
+          <ol class="learning-list" role="list">
+            <li class="learning-item"><span class="learning-name">TypeScript</span></li>
+            <li class="learning-item"><span class="learning-name">Rust</span></li>
+            <li class="learning-item"><span class="learning-name">Go</span></li>
+            <li class="learning-item"><span class="learning-name">Arquitectura de Software</span></li>
+            <li class="learning-item"><span class="learning-name">Testing Automatizado</span></li>
+          </ol>
+        </section>
+
+        <div class="cta-section">
+          <a
+            href="https://www.sena.edu.co/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-primary"
+            aria-label="Visitar sitio oficial del SENA (se abre en nueva pestaña)"
+          >
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+            <span>Sitio Oficial del SENA</span>
+          </a>
+        </div>
+
+        <p class="footer-note">
+          Desarrollado con <span class="heart">♥</span> para el <a href="https://www.sena.edu.co/" target="_blank" rel="noopener noreferrer" class="footer-link">SENA</a> — 2026
+        </p>
+      </div    </article>
+  </div>
+</body>
+</html>
