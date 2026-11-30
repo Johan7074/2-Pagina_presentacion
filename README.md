@@ -10,6 +10,8 @@ Una página web sencilla y directa diseñada como tarjeta de presentación digit
 
 #### Estructura del proyecto
 
+text
+
 2-Pagina_presentacion/
 ├── index.html      # Estructura y contenido principal de la página
 └── README.md       # Documentación del proyecto
