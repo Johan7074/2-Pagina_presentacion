@@ -6,7 +6,7 @@
 
 ## 📸 Vista Previa
 
-![Vista previa de Zaifer](./assets/preview.png)
+![Vista previa de Johan7074](./assets/preview.png)
 
 ---
 
