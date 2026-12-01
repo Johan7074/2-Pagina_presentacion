@@ -1,6 +1,14 @@
 #### Página de Presentación
 
-Una página web sencilla y directa diseñada como tarjeta de presentación digital y portafolio personal. 
+> Una página web sencilla y directa diseñada como tarjeta de presentación digital y portafolio personal. 
+
+---
+
+## 📸 Vista Previa
+
+![Vista previa de Zaifer](./assets/preview.png)
+
+---
 
 #### Características
 
